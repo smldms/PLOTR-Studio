@@ -76,3 +76,17 @@ Choisir **IMAGE** dans les moteurs, puis importer ou déposer un JPG, PNG ou Web
 - Pour un premier portrait : essayer Pointillisme avec un pas de 0,8 à 1 mm. Si le papier se couvre trop, augmenter la réserve des blancs. Une photo déjà tramée peut bénéficier d’un lissage plus élevé.
 
 Tests : `node tests/image.cjs`. Les captures et photos de référence privées ne sont pas distribuées avec le projet.
+
+## PLOTR Editions — version 8
+
+New visual form browser with 24 original procedural constructions, category filters and search. All nine existing engines remain accessible through the engine selector.
+
+Create a poster from any engine: nine editorial layouts (cover, diptych, sidebar, window, band, triptych, medallion, diagonal, full), editable title/subtitle/signature, auto-fitting vector typography, physical hatch lettering, independent motif scale/pan and contain/cover/stretch placement. Crops and medallions are explicit clipped paths, not white fills or SVG masks. Existing freeform blocks remain available.
+
+Random supports full direction, artwork, layout, inks, or current-engine parameters. Artwork/layout/ink/typography locks constrain exploration; text content is preserved. Undo/redo stores the most recent 16 generated selections in the session; Favorites persist complete configurations locally. Undo is for exploration actions, not every slider movement.
+
+IMAGE adds serpentine error-diffusion stippling, gradient-oriented engraving, hatched triangle mosaics and woven portraits (14 techniques total). Each technique has a distinct construction. Same source, poster compositor and path-only SVG export. Dense drawings can take longer to render/export and generate many pen lifts. A physical plotter test is still recommended before a large print.
+
+Validation: `node tests/geometry.cjs`, `node tests/creative.cjs`, `node tests/image.cjs`, `node tests/editions.cjs`. The last suite covers all 24 constructions, all nine poster layouts, new image techniques, finite/clipped/deterministic paths, SVG, Random locks, ink-only changes and history.
+
+Design research: Book of Shapes was reviewed for its gallery-to-poster workflow and independent composition/palette variations. No site code, SVG assets, node graphs or pattern definitions were imported. The implementations in `studio-next.js` are original mathematical constructions.
