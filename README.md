@@ -90,3 +90,11 @@ IMAGE adds serpentine error-diffusion stippling, gradient-oriented engraving, ha
 Validation: `node tests/geometry.cjs`, `node tests/creative.cjs`, `node tests/image.cjs`, `node tests/editions.cjs`. The last suite covers all 24 constructions, all nine poster layouts, new image techniques, finite/clipped/deterministic paths, SVG, Random locks, ink-only changes and history.
 
 Design research: Book of Shapes was reviewed for its gallery-to-poster workflow and independent composition/palette variations. No site code, SVG assets, node graphs or pattern definitions were imported. The implementations in `studio-next.js` are original mathematical constructions.
+
+## Version 9 — additive navigation and relevant controls
+
+All ten engines now have one visible direct entry: Flow, Cellular, Type Playground, Optical, Superformula, Isometric/Isogrid, Modules, Ribbons, IMAGE and the added Shapes collection. Switching engines preserves each engine's parameters, custom text and force points within the current exploration (also saved with Favorites). Random defaults to the selected engine's settings when switching engines.
+
+Each of the 24 Shapes exposes only its effective parameters via an explicit capability map. Rayonnement exposes density, amplitude, scale and rotation; no ineffective torsion, complexity or grid controls. Optical's angular-segment control appears only for angular lines. Module orientation is labelled separately from actual torsion.
+
+`node tests/navigation.cjs` checks unique engine entries, generation for all ten engines, round-trip settings preservation, all 134 visible shape parameters and inactive parameter invariance.
