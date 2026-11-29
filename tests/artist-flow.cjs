@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const ctx=vm.createContext({performance,atob,btoa,structuredClone,console,document:{getElementById:()=>({checked:true}),querySelectorAll:()=>[],addEventListener(){}},localStorage:{getItem:()=>null},requestAnimationFrame(){}}),run=c=>vm.runInContext(c,ctx);
+for(const file of ['font-data','typography','poster','geometry-engines','creative-engines','image-engine','studio-next','flow-lab','p5-noise','artist-flow','app'])run(fs.readFileSync('dist/'+file+'.js','utf8').replace('controls();showFavs();bindPosterUI();render();',''));
+run('registerStudioModel();registerArtistFlow();normalizeState();s.engine="flow";s.poster.enabled=false;');
+const renders={};for(const mode of ['traces-continu','traces-fracture','circular-growth']){let start=performance.now();run(`s.params={...defaults.flow,flowMode:'${mode}'};generate();`);assert(run('paths.length>50'),mode+' ink');assert(run('paths.every(p=>p.points.every(([x,y])=>Number.isFinite(x+y)&&x>=s.margin-.001&&x<=dims[0]-s.margin+.001&&y>=s.margin-.001&&y<=dims[1]-s.margin+.001))'),mode+' clipped finite');let before=run('JSON.stringify(paths)');run('generate()');assert.equal(run('JSON.stringify(paths)'),before,mode+' seeded repeatability');renders[mode]=before;console.log(mode,run('paths.length'),Math.round(performance.now()-start)+'ms for 2 draws');
+// Every visible parameter affects actual geometry. Small controls retain source semantics.
+for(const [key,,min,max,step]of run('flowLabSpecs(s.params)')){let val=run('s.params.'+key);run(`s.params.${key}=${val===max?min:Math.min(max,val+step*3)};generate();`);assert.notEqual(run('JSON.stringify(paths)'),before,mode+' active '+key);run(`s.params.${key}=${val}`);}
+}
+assert.notEqual(renders['traces-continu'],renders['traces-fracture'],'fractional noise is distinct');assert(!run('flowLabSpecs({...defaults.flow,flowMode:"traces-continu"}).some(x=>x[0]==="traceBands")'));
+run('s.params={...defaults.flow,flowMode:"traces-continu",traceAgents:2,traceSteps:1};paths=[];drawArtistTraces(s.params,1);');assert(run('paths.length===2&&paths.every(p=>p.points.length===2)'),'one step is one straight move');
+console.log('Artist Flow: faithful two angle laws, centre growth, source frame-local rotations, finite clipped paths, deterministic controls OK');

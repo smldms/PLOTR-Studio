@@ -98,3 +98,27 @@ All ten engines now have one visible direct entry: Flow, Cellular, Type Playgrou
 Each of the 24 Shapes exposes only its effective parameters via an explicit capability map. Rayonnement exposes density, amplitude, scale and rotation; no ineffective torsion, complexity or grid controls. Optical's angular-segment control appears only for angular lines. Module orientation is labelled separately from actual torsion.
 
 `node tests/navigation.cjs` checks unique engine entries, generation for all ten engines, round-trip settings preservation, all 134 visible shape parameters and inactive parameter invariance.
+
+## Version 10 — Explorer → atelier
+
+Le catalogue d’entrée rassemble 78 recettes dans 11 ateliers. Il propose des filtres par atelier, une recherche et des aperçus statiques issus des vrais générateurs. Chaque sélection ouvre un espace de travail dédié. Les réglages de chaque recette restent disponibles pendant la session ; les favoris conservent les compositions explicitement enregistrées.
+
+Flow comprend le champ original à attracteurs et huit constructions supplémentaires : Curl noise, courants laminaires, orbites fluides, champ hyperbolique, vagues convergentes, dipôle magnétique, particules et aiguilles. Les réglages exposés dépendent du champ. L’espacement est contrôlé par une recherche spatiale entre trajectoires.
+
+Pulsar ajoute cinq constructions : pics, dunes, strates fracturées, échos et maille. Paramètres : densité, amplitude, fréquence, rugosité, enveloppe, position, profondeur, cohérence, nombre de massifs et résolution. L’occultation découpe les segments au niveau de l’horizon calculé ; aucun fond blanc ni masque n’est nécessaire à l’export. Les algorithmes sont originaux, inspirés des familles mathématiques de champs et de reliefs, sans reprise de code ou d’assets Book of Shapes.
+
+Tous les ateliers restent utilisables en affiche. Random conserve l’atelier choisi et peut varier ses constructions, la mise en page et les encres. Les textes d’affiche et les verrous restent pris en compte. Les images du catalogue sont des études de démonstration ; aucune photo utilisateur n’y est intégrée.
+
+Validation : `node tests/flow-lab.cjs`, ainsi que les suites geometry, creative, image, editions et navigation. Régénération des aperçus : `node scripts/catalog-thumbnails.cjs`. Servir `dist/` sans étape de compilation. Les aperçus SVG sont chargés à la demande ; les exports demeurent des chemins vectoriels en millimètres.
+
+## v11 — Flow, Shape, Type and Image Labs
+
+91 catalogue entries across the existing 11 engines. New Flow Dot and evenly spaced Flow Lines; optional distance-bounded Plexus; multipole magnetic fields; orbit noise. Shape Lab adds Noise Circle and deterministic Async Curves adapted from smldms’ sketch. Type Lab adds sliced, shattered, rooted and ribbon lettering. Image Lab adds five physically plotted tonal techniques. Trace settings add shared noise distortion and circular junction trimming. Existing engines and poster mode remain available.
+
+Research and limitations: [creative-research-v11.md](docs/creative-research-v11.md).
+
+Focused verification: `node tests/flow-expansion.cjs`, `node tests/shape-vector-lab.cjs`, `node tests/type-lab.cjs`, `node tests/image-lab.cjs`. `node scripts/catalog-thumbnails.cjs` exercises all 91 recipes, checks nonempty finite geometry and regenerates catalogue previews.
+
+## v12 — smldms originals
+
+Corrected Async Curves from the supplied SVG setup, all-contour Text2Points, Traces continu/fracturé, Circular Growth and accumulated Dear Lorenz. Previous rosette and hanging roots retained under their own names. See [adaptation notes](docs/smldms-v12.md) and [credits](dist/credits.html). Focused tests: `node tests/artist-shapes.cjs`, `node tests/artist-flow.cjs`, `node tests/text2points.cjs`.
